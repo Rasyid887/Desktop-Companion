@@ -1,5 +1,0 @@
-End product's name   : Leon+Cromwell Desktop Companion
-Project's objectives : Develop a multifunctional desktop companion device by integrating Youtube Music playback, enviromental monitoring (room temperature, humidity, air quality, noise level, light intensity, etc), and reminders.
-Rationale            : 
-    1. Implement PCB design using KiCad and also C and FreeRTOS programming.
-    2. I tend to be more enjoy if something is within my line of sight. 
