@@ -1,5 +1,10 @@
 idf_component_register(
-    SRCS "main.c"
-    INCLUDE_DIRS "../include"
-    PRIV_REQUIRES esp_driver_gpio
+    SRCS 
+        "main.c"
+        "sensor/sht31.c"
+    INCLUDE_DIRS 
+        "../include"
+    PRIV_REQUIRES 
+        esp_driver_gpio
+        esp_driver_i2c
 )
