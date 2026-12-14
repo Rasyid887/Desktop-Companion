@@ -18,13 +18,13 @@ static uint8_t sht31_crc8(const uint8_t *data, uint8_t len)
 {
     uint8_t crc = 0xFF;
 
-    for (uint8_t i = 0; i < len; i++)
+    for(uint8_t i = 0; i < len; i++)
     {
         crc ^= data[i];
 
-        for (uint8_t bit = 0; bit < 8; bit++)
+        for(uint8_t bit = 0; bit < 8; bit++)
         {
-            if (crc & 0x80)
+            if(crc & 0x80)
             {
                 crc = (crc << 1) ^ 0x31;
             }
@@ -60,7 +60,7 @@ esp_err_t sht31_init(i2c_master_bus_handle_t bus)
 esp_err_t sht31_read(float *temperature, float *humidity)
 {
     // Validate sensor output
-    if (temperature == NULL || humidity == NULL)
+    if(temperature == NULL || humidity == NULL)
     {
         return ESP_ERR_INVALID_ARG;
     }
@@ -80,7 +80,7 @@ esp_err_t sht31_read(float *temperature, float *humidity)
         100
     );
 
-    if (ret != ESP_OK)
+    if(ret != ESP_OK)
     {
         return ret;
     }
@@ -95,13 +95,13 @@ esp_err_t sht31_read(float *temperature, float *humidity)
         100
     );
 
-    if (ret != ESP_OK)
+    if(ret != ESP_OK)
     {
         return ret;
     }
 
     // Validate CRC
-    if (sht31_crc8(&data[0], 2) != data[2] || sht31_crc8(&data[3], 2) != data[5])
+    if(sht31_crc8(&data[0], 2) != data[2] || sht31_crc8(&data[3], 2) != data[5])
     {
         return ESP_ERR_INVALID_CRC;
     }
