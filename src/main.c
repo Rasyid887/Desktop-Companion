@@ -5,6 +5,27 @@
 #include "appConfig.h"
 #include "sensor/sht31.h"
 
+void SHT31_task(void *pvParameters)
+{
+    float temperature;
+    float humidity;
+
+    while(1)
+    {
+        if(sht31_read(&temperature, &humidity) == ESP_OK)
+        {
+            printf("Temperature: %.2f C\n", temperature);
+            printf("Humidity: %.2f %%\n", humidity);
+        }
+        else
+        {
+            printf("Failed to read SHT31!\n");
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(2000));
+    }
+}
+
 void app_main(void)
 {
     printf("Test SHT31 Sensor Program.\n");
@@ -24,21 +45,5 @@ void app_main(void)
 
     ESP_ERROR_CHECK(sht31_init(i2c_bus));
 
-    float temperature;
-    float humidity;
-
-    while(1)
-    {
-        if (sht31_read(&temperature, &humidity) == ESP_OK)
-        {
-            printf("Temperature: %.2f C\n", temperature);
-            printf("Humidity: %.2f %%\n", humidity);
-        }
-        else
-        {
-            printf("Failed to read SHT31!\n");
-        }
-        
-        vTaskDelay(pdMS_TO_TICKS(2000));
-    }
+    xTaskCreate(SHT31_task, "SHT31 Task", 4096, NULL, 5, NULL);
 }
