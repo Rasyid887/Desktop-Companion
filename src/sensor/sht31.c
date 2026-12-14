@@ -55,6 +55,49 @@ esp_err_t sht31_init(i2c_master_bus_handle_t bus)
 }
 
 /*
+ * Check connection SHT31 sensor.
+ */
+esp_err_t sht31_check_connection(void)
+{
+    uint8_t command[2] = {
+        SHT31_MEASURE_CMD_1,
+        SHT31_MEASURE_CMD_2,
+    };
+
+    uint8_t data[6];
+    
+    // Request a measurement
+    esp_err_t ret = i2c_master_transmit(
+        sht31_handle,
+        command,
+        sizeof(command),
+        100
+    );
+
+    if(ret != ESP_OK)
+    {
+        return ret;
+    }
+
+    vTaskDelay(pdMS_TO_TICKS(20));
+
+    // Read from SHT31
+    ret = i2c_master_receive(
+        sht31_handle,
+        data,
+        sizeof(data),
+        100
+    );
+
+    if(ret != ESP_OK)
+    {
+        return ret;
+    }
+
+    return ESP_OK;
+}
+
+/*
  * Read data from SHT31 sensor.
  */
 esp_err_t sht31_read(float *temperature, float *humidity)
@@ -64,6 +107,14 @@ esp_err_t sht31_read(float *temperature, float *humidity)
     {
         return ESP_ERR_INVALID_ARG;
     }
+
+    // Validate sensor connection
+    /*esp_err_t ret = sht31_check_connection();
+
+    if(ret != ESP_OK)
+    {
+        return ret;
+    }*/
 
     uint8_t command[2] = {
         SHT31_MEASURE_CMD_1,
