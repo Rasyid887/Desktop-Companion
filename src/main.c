@@ -16,12 +16,12 @@ static void system_failure(esp_err_t ret, const char *message)
 {
     if(ret != ESP_OK)
     {
-        printf("%s is not connected.\n", message);
+        printf_e("%s is not connected.", message);
     }
 
     while(1)
     {
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(INTERNAL_LOOP_1S));
     }
 }
 
@@ -34,15 +34,15 @@ void SHT31_task(void *pvParameters)
     {
         if(sht31_read(&temperature, &humidity) == ESP_OK)
         {
-            printf("Temperature: %.2f C\n", temperature);
-            printf("Humidity: %.2f %%\n", humidity);
+            printf_d("Temperature: %.2f C", temperature);
+            printf_d("Humidity: %.2f %%", humidity);
         }
         else
         {
-            printf("Failed to read SHT31!\n");
+            printf_e("Failed to read SHT31!");
         }
 
-        vTaskDelay(pdMS_TO_TICKS(2000));
+        vTaskDelay(pdMS_TO_TICKS(INTERNAL_LOOP_2S));
     }
 }
 
@@ -65,7 +65,7 @@ void app_main(void)
 
     ESP_ERROR_CHECK(sht31_init(i2c_bus));
 
-    system_failure(sht31_check_connection(), "SHT31");
+    SYS_FAILURE_CHECK(sht31_check_connection(i2c_bus), "SHT31");
 
     xTaskCreate(SHT31_task, "SHT31 Task", 4096, NULL, 5, NULL);
 }

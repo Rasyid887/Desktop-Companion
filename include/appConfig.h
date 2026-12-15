@@ -11,7 +11,19 @@
 #define I2C_SCL1_GPIO GPIO_NUM_22
 
 // Device behaviour configuration
+#define INTERNAL_LOOP_1S 1000
+#define INTERNAL_LOOP_2S 2000
+#define INTERNAL_LOOP_3S 3000
+#define printf_d(format, ...) printf("[DEBUG] " format "\n", ##__VA_ARGS__)
+#define printf_e(format, ...) printf("[ERROR] " format "\n", ##__VA_ARGS__)
 
-// Communication configuration
+// Function
+#define SYS_FAILURE_CHECK(ret, message) \
+    do { \
+        if((ret) != ESP_OK)\
+        { \
+            system_failure((ret), (message)); \
+        } \
+    } while(0)
 
 #endif
