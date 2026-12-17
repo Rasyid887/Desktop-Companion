@@ -2,6 +2,7 @@ idf_component_register(
     SRCS 
         "main.c"
         "sensor/sht31.c"
+        "sensor/bh1750.c"
     INCLUDE_DIRS 
         "../include"
     PRIV_REQUIRES 

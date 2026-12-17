@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include "appConfig.h"
 #include "sensor/sht31.h"
+#include "sensor/bh1750.h"
 
 static void system_startup(void)
 {
@@ -46,6 +47,25 @@ void SHT31_task(void *pvParameters)
     }
 }
 
+void BH1750_task(void *pvParameters)
+{
+    float lux_intensity;
+
+    while(1)
+    {
+        if(bh1750_read(&lux_intensity) == ESP_OK)
+        {
+            printf_d("Lux Intensity: %.2f lux", lux_intensity);
+        }
+        else
+        {
+            printf_e("Failed to read BH1750!");
+        }
+
+        vTaskDelay(pdMS_TO_TICKS(INTERNAL_LOOP_2S));
+    }
+}
+
 void app_main(void)
 {
     system_startup();
@@ -65,7 +85,13 @@ void app_main(void)
 
     ESP_ERROR_CHECK(sht31_init(i2c_bus));
 
+    ESP_ERROR_CHECK(bh1750_init(i2c_bus));
+
     SYS_FAILURE_CHECK(sht31_check_connection(i2c_bus), "SHT31");
 
+    SYS_FAILURE_CHECK(bh1750_check_connection(i2c_bus), "BH1750");
+
     xTaskCreate(SHT31_task, "SHT31 Task", 4096, NULL, 5, NULL);
+
+    xTaskCreate(BH1750_task, "BH1750 Task", 4096, NULL, 5, NULL);
 }
