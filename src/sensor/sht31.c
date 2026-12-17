@@ -6,6 +6,7 @@
 #define SHT31_ADDRESS 0x44
 #define SHT31_MEASURE_CMD_1 0x24
 #define SHT31_MEASURE_CMD_2 0x00
+#define SHT31_MEASURE_TIME 20
 
 /*
  * Calculate CRC-8 used by SHT31 to detect data transmission errors.
@@ -73,7 +74,7 @@ esp_err_t sht31_read(float *temperature, float *humidity)
     };
 
     uint8_t data[6];
-    
+
     // Validate sensor output
     if(temperature == NULL || humidity == NULL)
     {
@@ -93,7 +94,7 @@ esp_err_t sht31_read(float *temperature, float *humidity)
         return ret;
     }
 
-    vTaskDelay(pdMS_TO_TICKS(20));
+    vTaskDelay(pdMS_TO_TICKS(SHT31_MEASURE_TIME));
 
     // Read from SHT31
     ret = i2c_master_receive(
