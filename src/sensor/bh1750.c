@@ -10,7 +10,7 @@
 /*
  * Initialize BH1750 sensor.
  */
-static i2x_master_dev_handle_t bh1750_handle;
+static i2c_master_dev_handle_t bh1750_handle;
 
 esp_err_t bh1750_init(i2c_master_bus_handle_t bus)
 {
@@ -47,7 +47,7 @@ esp_err_t bh1750_read(float *lux_intensity)
     }
 
     // Request a measurement
-    esp_err_t ret = i2c_master_trasmit(
+    esp_err_t ret = i2c_master_transmit(
         bh1750_handle,
         &command,
         1,
@@ -79,5 +79,5 @@ esp_err_t bh1750_read(float *lux_intensity)
 
     *lux_intensity = (float)raw_lux_intensity / 1.2f;
 
-    return ESP_OK
+    return ESP_OK;
 }
