@@ -11,6 +11,7 @@
 #define I2C_SCL1_GPIO GPIO_NUM_22
 
 // Device behaviour configuration
+#define DEBUG_MODE 0
 #define INTERNAL_LOOP_1S 1000
 #define INTERNAL_LOOP_2S 2000
 #define INTERNAL_LOOP_3S 3000

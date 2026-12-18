@@ -20,10 +20,12 @@ static void system_failure(esp_err_t ret, const char *message)
         printf_e("%s is not connected.", message);
     }
 
+#if DEBUG_MODE
     while(1)
     {
         vTaskDelay(pdMS_TO_TICKS(INTERNAL_LOOP_1S));
     }
+#endif
 }
 
 void SHT31_task(void *pvParameters)
